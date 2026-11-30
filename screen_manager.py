@@ -10,7 +10,7 @@ class ScreenManager:
 
         # Controle do gesto de retorno
         self.fist_since = None
-        self.hold_time = 0.25
+        self.hold_time = 0.45
         self.block_fist = False
 
         # Nomes completos dos modulos
@@ -117,15 +117,6 @@ class ScreenManager:
             cv2.LINE_AA
         )
 
-        # Linha divisoria
-        cv2.line(
-            frame,
-            (35, 155),
-            (width - 35, 155),
-            cyan,
-            1,
-            cv2.LINE_AA
-        )
 
         # Mensagem temporaria
         message = "MODULE INITIALIZED"

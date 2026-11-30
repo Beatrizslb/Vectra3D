@@ -5,7 +5,7 @@ class GestureRecognizer:
 
     def __init__(self):
 
-        self.pinch_threshold = 0.25
+        self.pinch_threshold = 0.35
         self.finger_threshold = 160
 
     def distance(self, point1, point2, width, height):

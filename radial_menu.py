@@ -253,7 +253,7 @@ class RadialMenu:
 
             cv2.putText(
                 frame,
-                "JARVIS | STANDBY",
+                "Vectra3D | STANDBY",
                 (20, height - 40),
                 font,
                 0.6,
@@ -337,7 +337,7 @@ class RadialMenu:
             font_scale = 0.6 * scale
 
             text_size, _ = cv2.getTextSize(
-                "JARVIS",
+                "Vectra3D",
                 font,
                 font_scale,
                 1
@@ -345,7 +345,7 @@ class RadialMenu:
 
             cv2.putText(
                 frame,
-                "JARVIS",
+                "Vectra3D",
                 (
                     cx - text_size[0] // 2,
                     cy + text_size[1] // 2

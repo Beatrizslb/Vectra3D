@@ -6,7 +6,7 @@ from gesture_recognition import GestureRecognizer
 from virtual_cursor import VirtualCursor
 from radial_menu import RadialMenu
 from screen_manager import ScreenManager
-
+from modules.objects_3d import Objects3D
 
 # Inicializar os componentes
 tracker = HandTracker()
@@ -14,6 +14,7 @@ recognizer = GestureRecognizer()
 cursor = VirtualCursor()
 menu = RadialMenu()
 screen = ScreenManager()
+objects_3d = Objects3D()
 
 # Configurar a webcam
 camera = cv2.VideoCapture(0)
@@ -53,6 +54,7 @@ try:
             height, width = frame.shape[:2]
 
             control_gesture = None
+            hands_data = []
 
             # Reconhecer os gestos
             for i, hand in enumerate(result.hand_landmarks):
@@ -60,6 +62,7 @@ try:
                 gesture = recognizer.recognize(
                     hand, width, height
                 )
+                hands_data.append((hand, gesture))
 
                 cv2.putText(
                     frame,
@@ -102,15 +105,30 @@ try:
                     screen.open_module(selected)
 
             # Desenhar a tela correspondente
+            # Cancelar interacoes fora do modulo 3D
+            if screen.active_module != "3D":
+                objects_3d.cancel_interaction()
+
+            # Desenhar a tela correspondente
             if screen.active_module is None:
 
                 frame = menu.draw(frame)
+
+            elif screen.active_module == "3D":
+
+                objects_3d.update(
+                    cursor,
+                    width,
+                    height,
+                    hands_data
+                )
+
+                frame = objects_3d.draw(frame)
 
             else:
 
                 frame = screen.draw(frame)
 
-            # Desenhar o cursor por cima
             frame = cursor.draw(frame)
 
             # Calcular FPS
@@ -135,7 +153,7 @@ try:
             )
 
             # Exibir a interface
-            cv2.imshow("J.A.R.V.I.S. Vision", frame)
+            cv2.imshow("Vectra3D", frame)
 
             # Encerrar ao pressionar Q
             if cv2.waitKey(1) & 0xFF == ord("q"):
